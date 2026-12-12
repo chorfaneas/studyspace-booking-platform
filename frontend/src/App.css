@@ -1,0 +1,145 @@
+
+:root {
+  --section-gap: 120px;
+}
+
+body {
+  background-color: #faf5ef; 
+  font-family: 'Roboto', sans-serif;
+}
+
+.content-wrapper {
+  margin: auto 80px;
+}
+
+@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {
+  .content-wrapper {
+  --section-gap: 80px;
+    margin: auto 30px;
+  }
+} 
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 480px) {
+  .content-wrapper {
+    --section-gap: 50px;
+    margin: auto 20px;
+  }
+}
+
+/* Navbar */
+.navbar 
+{
+  margin: 20px 0;
+}
+.navbar-brand {
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #000000;
+}
+.navbar-brand:hover {
+  color: #000000;
+}
+.navbar-nav {
+  text-align: center;
+}
+
+.navbar-expand-lg .navbar-collapse {
+  flex-direction: row-reverse;
+}  
+
+.nav-link {
+  position: relative;
+  color: #000000;
+  font-weight: 300;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #4FB5D5;
+  transition: width 0.3s;
+}
+.nav-link:hover {
+  color: #3ca9cc;
+  transition: color 0.3s ease;
+  font-weight: 500;
+}
+.nav-link:hover::after {
+  width: 10px;
+  left: 45%;
+}
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(0, 0, 0, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
+}
+.navbar-toggler {
+  border-color: #000000;
+}
+
+
+/* Hero Slider */
+.hero-slider-item img {
+  height: 80vh;
+  object-fit: cover;
+  border-radius: 30px;
+}
+@media (min-width: 1200px) {
+    .display-1 {
+        font-size: 4rem;
+    }
+}
+
+.carousel-inner {
+  border-radius: 30px;
+}
+
+.hero-overlay {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* Booking Form */
+.overlap-form {
+  position: relative;
+  margin-top: -100px; 
+  z-index: 100;
+  border-radius: 50px;
+}
+
+/* Sections */
+.section-title {
+  margin-bottom: var(--section-gap);
+  margin-top: var(--section-gap);
+}
+
+.spaces-item {
+  margin-bottom: 80px; 
+}
+
+.spaces-item img {
+  border-radius: 20px;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: #4FB5D5;
+  border: none;
+  border-radius: 20px;
+}
+
+.btn-primary:hover {
+  background-color: #0496c6;
+}
+
+.card-resrv {
+  background-color: #0496c6;
+  padding: 20px;
+  border-radius: 20px;
+}
+
+/* Footer */
+footer p {
+  line-height: 2;
+}
+
