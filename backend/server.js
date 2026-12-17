@@ -1,6 +1,6 @@
 const express = require('express');
 require('dotenv').config();
-require('./src/config'); // fails fast if JWT_SECRET is missing
+require('./src/config'); // stops here with a clear message if a required variable is missing
 const { sequelize } = require('./src/models');
 const app = express();
 const PORT = process.env.PORT || 3000;

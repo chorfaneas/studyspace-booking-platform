@@ -15,6 +15,15 @@ import Register from './pages/Register';
 import MyReservations from './pages/MyReservations';
 import AdminDashboard from './pages/AdminDashboard';
 
+// The Google OAuth client ID comes from frontend/.env (REACT_APP_GOOGLE_CLIENT_ID); there is no default.
+const GOOGLE_CLIENT_ID = process.env.REACT_APP_GOOGLE_CLIENT_ID;
+if (!GOOGLE_CLIENT_ID) {
+  throw new Error(
+    'Missing REACT_APP_GOOGLE_CLIENT_ID. Copy frontend/.env.example to frontend/.env, set it to your ' +
+    'Google Cloud OAuth client ID (the same value as GOOGLE_CLIENT_ID in backend/.env) and restart npm start.'
+  );
+}
+
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem('token'));
   const [userRole, setUserRole] = useState(localStorage.getItem('role'));
@@ -29,7 +38,7 @@ function App() {
 
   return (
     // [ΝΕΑ ΠΡΟΣΘΗΚΗ - GOOGLE LOGIN]: Τυλίγουμε την εφαρμογή με τον Provider και το Client ID σου
-    <GoogleOAuthProvider clientId="949688281197-lajm1rq63oru6vi6c6js4e2ru4ulp28r.apps.googleusercontent.com">
+    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
       <Router>
         <div className="content-wrapper">
           <nav className="navbar navbar-expand-lg navbar-dark bg-dark">

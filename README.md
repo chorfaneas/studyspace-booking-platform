@@ -20,24 +20,52 @@ Node.js, Express 5, Sequelize, MySQL, JWT, bcrypt, Google OAuth; React 19, React
 Bootstrap / React-Bootstrap.
 
 ## Installation
-Requirements: Node.js, MySQL.
+Requirements: Node.js, MySQL, and a Google Cloud OAuth client (see Configuration).
 
 ```bash
 cd backend
 npm install
-cp .env.example .env     # then fill in your own values; JWT_SECRET is required
+cp .env.example .env     # then fill in your own values (see Configuration)
 node seed.js             # optional: sample data
 npm start                # API on http://localhost:3000
 ```
 ```bash
 cd frontend
 npm install
+cp .env.example .env     # set REACT_APP_GOOGLE_CLIENT_ID
 npm start                # http://localhost:3000 is taken by the API, accept the prompt to use another port
 ```
-The frontend calls the API at `http://localhost:3000` and uses a Google OAuth client ID set in
-`frontend/src/App.js`; replace it with your own to use Google sign-in.
+The frontend calls the API at `http://localhost:3000`.
 
-`JWT_SECRET` has no default: the API refuses to start until it is set in `backend/.env`.
+## Configuration
+All secrets live only in local `.env` files, which are git-ignored. There are no default values:
+the API stops at startup and lists any missing variable, and the frontend shows an error if its
+client ID is missing.
+
+`backend/.env`
+
+| Variable | Required | What it is / where to get it |
+|---|---|---|
+| `DATABASE_URL` | yes | MySQL connection string, `mysql://USER:PASSWORD@HOST:3306/DATABASE` |
+| `JWT_SECRET` | yes | Any long random string; used to sign login tokens |
+| `GOOGLE_CLIENT_ID` | yes | Google Cloud Console → APIs & Services → Credentials → *Create credentials* → OAuth client ID (type *Web application*) |
+| `GOOGLE_CLIENT_SECRET` | yes | The client secret of that same OAuth client (same page; use *Reset secret* to rotate it) |
+| `PORT` | no | API port (default 3000) |
+| `BASE_URL` | no | Base URL used in check-in links (default `http://localhost:3000`) |
+
+`frontend/.env`
+
+| Variable | Required | What it is |
+|---|---|---|
+| `REACT_APP_GOOGLE_CLIENT_ID` | yes | The same OAuth client ID as `GOOGLE_CLIENT_ID` |
+
+In the OAuth client settings, add:
+- *Authorized JavaScript origins*: the URL the React app runs on (e.g. `http://localhost:3001`), used by the
+  "Sign in with Google" button (`POST /api/users/google-login`);
+- *Authorized redirect URIs*: `http://localhost:3000/api/users/google/callback`, used by the older
+  redirect flow (`GET /api/users/google`).
+
+The app does not send e-mail, so it needs no e-mail or Gmail app-password settings.
 
 ## Demo data
 `node seed.js` **deletes and recreates all tables**, then adds sample spaces and three fictitious

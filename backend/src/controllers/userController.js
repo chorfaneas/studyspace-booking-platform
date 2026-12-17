@@ -2,12 +2,12 @@ require('dotenv').config();
 const { User } = require('../models');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
-const { JWT_SECRET } = require('../config');
+const { JWT_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET } = require('../config');
 const { OAuth2Client } = require('google-auth-library');
 
 const googleClient = new OAuth2Client(
-    process.env.GOOGLE_CLIENT_ID,
-    process.env.GOOGLE_CLIENT_SECRET,
+    GOOGLE_CLIENT_ID,
+    GOOGLE_CLIENT_SECRET,
     'http://localhost:3000/api/users/google/callback'
 );
 
@@ -94,7 +94,7 @@ exports.googleLogin = async (req, res) => {
         // 1. Επαλήθευση του token με την Google
         const ticket = await googleClient.verifyIdToken({
             idToken: token,
-            audience: process.env.GOOGLE_CLIENT_ID,
+            audience: GOOGLE_CLIENT_ID,
         });
         const payload = ticket.getPayload();
 
@@ -152,7 +152,7 @@ exports.googleAuthCallback = async (req, res) => {
 
         const ticket = await googleClient.verifyIdToken({
             idToken: tokens.id_token,
-            audience: process.env.GOOGLE_CLIENT_ID
+            audience: GOOGLE_CLIENT_ID
         });
 
         const payload = ticket.getPayload();

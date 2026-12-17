@@ -6,3 +6,9 @@ build/
 coverage/
 npm-debug.log*
 .DS_Store
+
+# Secrets: keep real values only in local .env files
+.env.*
+!.env.example
+*.pem
+*.key

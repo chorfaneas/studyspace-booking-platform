@@ -1,7 +1,7 @@
 const { Sequelize } = require('sequelize');
-require('dotenv').config();
+const { DATABASE_URL } = require('./config');
 
-const sequelize = new Sequelize(process.env.DATABASE_URL, {
+const sequelize = new Sequelize(DATABASE_URL, {
   dialect: 'mysql',
   logging: false,
 });
