@@ -2,6 +2,7 @@ require('dotenv').config();
 const { User } = require('../models');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
+const { JWT_SECRET } = require('../config');
 const { OAuth2Client } = require('google-auth-library');
 
 const googleClient = new OAuth2Client(
@@ -54,10 +55,10 @@ exports.loginUser = async (req, res) => {
             return res.status(401).json({ error: 'Invalid credentials' });
         }
 
-        // [ΝΕΑ ΠΡΟΣΘΗΚΗ - ΔΙΟΡΘΩΣΗ]: Προσθέσαμε το process.env.JWT_SECRET για ασφάλεια
+        // The secret comes from JWT_SECRET (see src/config.js); there is no fallback.
         const token = jwt.sign(
             { userId: user.id, role: user.role },
-            process.env.JWT_SECRET || 'my_secret_key',
+            JWT_SECRET,
             { expiresIn: '24h' }
         );
         res.status(200).json({
@@ -118,7 +119,7 @@ exports.googleLogin = async (req, res) => {
         // 4. Δημιουργούμε το δικό μας JWT Token για να μπορεί να χρησιμοποιήσει την εφαρμογή
         const jwtToken = jwt.sign(
             { userId: user.id, role: user.role },
-            process.env.JWT_SECRET || 'my_secret_key',
+            JWT_SECRET,
             { expiresIn: '24h' }
         );
 
@@ -176,7 +177,7 @@ exports.googleAuthCallback = async (req, res) => {
 
         const token = jwt.sign(
             { userId: user.id, role: user.role },
-            process.env.JWT_SECRET || 'my_secret_key'
+            JWT_SECRET
         );
         res.status(200).json({
             message: "Successful Google authentication!",

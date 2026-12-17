@@ -5,8 +5,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
 
 const Login = ({ setIsLoggedIn, setUserRole }) => {
-  const [email, setEmail] = useState('admin@coworking.gr'); //default, we'll erase it later
-  const [password, setPassword] = useState('123456');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const location = useLocation();
   const navigate = useNavigate();
 

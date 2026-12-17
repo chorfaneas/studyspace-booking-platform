@@ -25,7 +25,7 @@ Requirements: Node.js, MySQL.
 ```bash
 cd backend
 npm install
-cp .env.example .env     # then fill in your own values
+cp .env.example .env     # then fill in your own values; JWT_SECRET is required
 node seed.js             # optional: sample data
 npm start                # API on http://localhost:3000
 ```
@@ -36,3 +36,18 @@ npm start                # http://localhost:3000 is taken by the API, accept the
 ```
 The frontend calls the API at `http://localhost:3000` and uses a Google OAuth client ID set in
 `frontend/src/App.js`; replace it with your own to use Google sign-in.
+
+`JWT_SECRET` has no default: the API refuses to start until it is set in `backend/.env`.
+
+## Demo data
+`node seed.js` **deletes and recreates all tables**, then adds sample spaces and three fictitious
+local accounts, all with the password `123456`:
+
+| E-mail | Role |
+|---|---|
+| `admin@coworking.gr` | admin |
+| `giorgos@example.com` | user |
+| `maria@example.com` | user |
+
+These accounts exist only in your local database after seeding. They are not real accounts;
+change the password if you expose the app beyond your machine.
