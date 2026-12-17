@@ -1,6 +1,6 @@
 # StudySpace – Study & Co-working Space Booking
 
-Coursework for the MSc in *Advanced Informatics and Computing Systems – Software Development and Artificial Intelligence* (track: *Artificial Intelligence and Smart Software Applications*), Department of Informatics, University of Piraeus. Course: **Software Development for the World-Wide Web**. Team project.
+Coursework for the MSc in *Advanced Informatics and Computing Systems – Software Development and Artificial Intelligence* (track: *Artificial Intelligence and Smart Software Applications*), Department of Informatics, University of Piraeus. Course: **Software Development for the World-Wide Web**. Team project: the code includes work by other team members. Repository maintained by Christos Orfaneas.
 
 ## Purpose
 A full-stack booking platform for study / co-working spaces.
