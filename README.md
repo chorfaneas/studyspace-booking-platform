@@ -7,7 +7,7 @@ A full-stack booking platform for study / co-working spaces.
 
 Backend (`backend/`, REST API):
 - Users: registration, login with JWT, Google sign-in, role change by an admin.
-- Spaces: CRUD (admin only for create/update/delete); e-mail notifications via Nodemailer.
+- Spaces: CRUD (admin only for create/update/delete).
 - Reservations: create, list per user, cancel, check-in link; calendar endpoint.
 - Reviews.
 - `seed.js` fills the database with sample spaces and demo users.
